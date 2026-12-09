@@ -1,0 +1,41 @@
+{
+  "openebf": "0.1",
+  "id": "generic.conveyor.belt-transport",
+  "version": "0.1.0",
+  "name": "Belt transport conveyor",
+  "class": "conveyor",
+  "behaviour": {
+    "speed": 1.0,
+    "accumulation": "accumulating",
+    "minGap": 0.1,
+    "routing": {
+      "whenBlocked": "wait",
+      "mergeRule": "alternate"
+    }
+  },
+  "failures": [
+    {
+      "mtbf": {
+        "distribution": "exponential",
+        "mean": 900000
+      },
+      "mttr": {
+        "distribution": "uniform",
+        "min": 300,
+        "max": 1800
+      }
+    }
+  ],
+  "basis": {
+    "source": "Generic planning figure for early sizing. Not a vendor specification and not a measurement: replace it with data-sheet or measured values before a decision rests on it.",
+    "confidence": "estimate",
+    "date": "2026-12-09"
+  },
+  "validity": {
+    "speed": [
+      0.2,
+      2.5
+    ]
+  },
+  "notes": "Modelled as accumulating because a belt section in a model usually stands for a train of short belts with gap control."
+}

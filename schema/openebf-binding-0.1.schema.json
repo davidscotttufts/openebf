@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenEBF binding 0.1",
+  "description": "A simulator binding document: how OpenEBF classes and parameters map to one simulator's own model fields. This schema checks the shape only. The reference validator also checks the document against the vocabulary: every class bound or listed, every parameter path real, every parameter mapped or explained.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["openebf", "binding", "target", "classes"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "openebf": { "const": "0.1" },
+    "binding": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "description": "A short name for this binding." },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text", "description": "The simulator." },
+        "versions": { "$ref": "#/$defs/text", "description": "The simulator versions the binding holds for, as a semver range." },
+        "url": { "type": "string", "pattern": "^https?://" }
+      }
+    },
+    "description": { "$ref": "#/$defs/text" },
+    "distributions": {
+      "description": "How each distribution is written in the simulator. A distribution left out is not represented.",
+      "type": "object",
+      "propertyNames": { "enum": ["constant", "exponential", "uniform", "normal", "lognormal", "triangular", "empirical"] },
+      "additionalProperties": { "$ref": "#/$defs/text" }
+    },
+    "classes": {
+      "description": "One entry per bound class, keyed by class name.",
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/boundClass" }
+    },
+    "unboundClasses": {
+      "description": "Classes the simulator cannot represent, each with the reason.",
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/text" }
+    },
+    "failures": {
+      "description": "How a failure entry is written in the simulator. Left out: failures are not represented.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target", "mtbf", "mttr"],
+      "properties": {
+        "target": { "$ref": "#/$defs/text" },
+        "mtbf": { "$ref": "#/$defs/text" },
+        "mttr": { "$ref": "#/$defs/text" }
+      }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "boundClass": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nodeType", "fields"],
+      "properties": {
+        "nodeType": { "$ref": "#/$defs/text", "description": "The simulator's model element for this class." },
+        "fields": {
+          "description": "Parameter path to the simulator's field path.",
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/text" }
+        },
+        "values": {
+          "description": "For an enum parameter, OpenEBF value to simulator value. Covers every value of the parameter. Left out: the values are used as they are.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": { "type": ["string", "number", "boolean"] }
+          }
+        },
+        "notRepresented": {
+          "description": "Parameter path to a plain statement of what the simulator does instead.",
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/text" }
+        }
+      }
+    }
+  }
+}

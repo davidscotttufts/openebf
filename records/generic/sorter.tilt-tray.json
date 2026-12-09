@@ -1,0 +1,26 @@
+{
+  "openebf": "0.1",
+  "id": "generic.sorter.tilt-tray",
+  "version": "0.1.0",
+  "name": "Tilt-tray loop sorter",
+  "class": "loop-sorter",
+  "behaviour": {
+    "sorterType": "tilt-tray",
+    "speed": 2.0,
+    "carrierPitch": 0.8,
+    "routing": {
+      "maxRecirculations": 3
+    }
+  },
+  "basis": {
+    "source": "Generic planning figure for early sizing. Not a vendor specification and not a measurement: replace it with data-sheet or measured values before a decision rests on it.",
+    "confidence": "estimate",
+    "date": "2026-12-09"
+  },
+  "validity": {
+    "speed": [
+      0.5,
+      2.8
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "openebf": "0.1",
+  "id": "generic.station.manual-pack",
+  "version": "0.1.0",
+  "name": "Manual packing station",
+  "class": "station",
+  "behaviour": {
+    "cycleTime": {
+      "distribution": "triangular",
+      "min": 30,
+      "mode": 45,
+      "max": 75
+    },
+    "places": 1,
+    "operation": "manual"
+  },
+  "basis": {
+    "source": "Generic planning figure for early sizing. Not a vendor specification and not a measurement: replace it with data-sheet or measured values before a decision rests on it.",
+    "confidence": "estimate",
+    "date": "2026-12-09"
+  }
+}

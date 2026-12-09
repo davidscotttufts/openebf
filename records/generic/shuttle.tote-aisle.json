@@ -1,0 +1,54 @@
+{
+  "openebf": "0.1",
+  "id": "generic.shuttle.tote-aisle",
+  "version": "0.1.0",
+  "name": "Tote shuttle aisle, one shuttle per level",
+  "class": "shuttle-aisle",
+  "behaviour": {
+    "shuttle": {
+      "speed": 4,
+      "acceleration": 2,
+      "handlingTime": 3
+    },
+    "lift": {
+      "speed": 4,
+      "acceleration": 3,
+      "handlingTime": 2.5,
+      "loadsPerTrip": 1
+    },
+    "lifts": 2,
+    "storageDepth": 2,
+    "bufferPlacesPerLevel": 2
+  },
+  "failures": [
+    {
+      "component": "lift/0",
+      "mtbf": {
+        "distribution": "exponential",
+        "mean": 360000
+      },
+      "mttr": {
+        "distribution": "uniform",
+        "min": 600,
+        "max": 2400
+      }
+    },
+    {
+      "component": "lift/1",
+      "mtbf": {
+        "distribution": "exponential",
+        "mean": 360000
+      },
+      "mttr": {
+        "distribution": "uniform",
+        "min": 600,
+        "max": 2400
+      }
+    }
+  ],
+  "basis": {
+    "source": "Generic planning figure for early sizing. Not a vendor specification and not a measurement: replace it with data-sheet or measured values before a decision rests on it.",
+    "confidence": "estimate",
+    "date": "2026-12-09"
+  }
+}

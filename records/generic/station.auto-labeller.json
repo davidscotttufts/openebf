@@ -1,0 +1,30 @@
+{
+  "openebf": "0.1",
+  "id": "generic.station.auto-labeller",
+  "version": "0.1.0",
+  "name": "Automatic print-and-apply labeller",
+  "class": "station",
+  "behaviour": {
+    "cycleTime": 2.5,
+    "places": 1,
+    "operation": "automatic"
+  },
+  "failures": [
+    {
+      "mtbf": {
+        "distribution": "exponential",
+        "mean": 180000
+      },
+      "mttr": {
+        "distribution": "uniform",
+        "min": 120,
+        "max": 600
+      }
+    }
+  ],
+  "basis": {
+    "source": "Generic planning figure for early sizing. Not a vendor specification and not a measurement: replace it with data-sheet or measured values before a decision rests on it.",
+    "confidence": "estimate",
+    "date": "2026-12-09"
+  }
+}

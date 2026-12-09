@@ -1,0 +1,30 @@
+{
+  "openebf": "0.1",
+  "id": "generic.palletizer.robot-cell",
+  "version": "0.1.0",
+  "name": "Robot palletizing cell",
+  "class": "palletizer",
+  "behaviour": {
+    "cycleTime": 6,
+    "casesPerLayer": 8,
+    "layers": 5
+  },
+  "failures": [
+    {
+      "mtbf": {
+        "distribution": "exponential",
+        "mean": 250000
+      },
+      "mttr": {
+        "distribution": "uniform",
+        "min": 300,
+        "max": 1500
+      }
+    }
+  ],
+  "basis": {
+    "source": "Generic planning figure for early sizing. Not a vendor specification and not a measurement: replace it with data-sheet or measured values before a decision rests on it.",
+    "confidence": "estimate",
+    "date": "2026-12-09"
+  }
+}

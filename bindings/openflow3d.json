@@ -1,0 +1,20 @@
+{
+  "openebf": "0.1",
+  "binding": "openflow3d",
+  "target": { "name": "openflow3d", "versions": ">=1.0.0-rc.5", "url": "https://github.com/davidscotttufts/openflow3d" },
+  "description": "How OpenEBF 0.1 classes and parameters map to openflow3d scenario nodes. `fields` maps a parameter path to a node field path; `values` translates enum values; `notRepresented` lists parameters the simulator has no setting for, with what it does instead.",
+  "distributions": { "constant": "{ const: value }", "exponential": "{ exp: mean }", "uniform": "{ uniform: [min, max] }", "normal": "{ normal: [mean, sd] }", "lognormal": "{ lognormal: [mean, sd] }", "triangular": "{ triangular: [min, mode, max] }", "empirical": "{ choice: [[value, weight], ...] }" },
+  "classes": {
+    "conveyor": { "nodeType": "track", "fields": { "speed": "speed", "minGap": "spacing", "width": "width", "routing.whenBlocked": "policy", "routing.mergeRule": "mergePolicy" }, "notRepresented": { "accumulation": "Every track accumulates; a non-accumulating record is refused." } },
+    "station": { "nodeType": "station", "fields": { "cycleTime": "processTime", "places": "capacity", "operation": "operator" }, "values": { "operation": { "manual": "human", "automatic": "none" } } },
+    "goods-to-person-station": { "nodeType": "workstation", "fields": { "pickTime": "pickTime", "orderPositions": "orderPorts", "sourcePositions": "sourcePorts", "operation": "operator" }, "values": { "operation": { "manual": "human", "robotic": "robot" } } },
+    "shuttle-aisle": { "nodeType": "aisle", "fields": { "shuttle.speed": "shuttle.speed", "shuttle.acceleration": "shuttle.accel", "shuttle.handlingTime": "shuttle.handlingTime", "lift.speed": "lift.speed", "lift.acceleration": "lift.accel", "lift.handlingTime": "lift.handlingTime", "lift.loadsPerTrip": "liftLoads", "lifts": "lifts", "storageDepth": "depth", "bufferPlacesPerLevel": "bufferCapacity" } },
+    "vehicle": { "nodeType": "fleet", "fields": { "vehicleType": "kind", "speed": "speed", "handlingTime": "handlingTime", "trafficControl": "traffic" }, "values": { "trafficControl": { "reservation": "reserve", "central-planner": "pibt" } } },
+    "loop-sorter": { "nodeType": "sorter", "fields": { "sorterType": "style", "speed": "speed", "carrierPitch": "pitch", "routing.maxRecirculations": "maxLaps" } },
+    "palletizer": { "nodeType": "palletizer", "fields": { "cycleTime": "cycleTime", "casesPerLayer": "perLayer", "layers": "layers" } },
+    "depalletizer": { "nodeType": "depalletizer", "fields": { "cycleTime": "cycleTime" } },
+    "dock-door": { "nodeType": "dock", "fields": { "handlingTime": "handlingTime", "manoeuvreTime": "maneuverTime", "maxDwell": "maxDwell" } },
+    "crew": { "nodeType": "crew", "fields": { "walkSpeed": "speed", "breaks.after": "breaks.after", "breaks.length": "breaks.length", "fatiguePerHour": "fatigue" } }
+  },
+  "failures": { "target": "<node id>, or <node id>/<component> for a component", "mtbf": "mtbf", "mttr": "mttr" }
+}

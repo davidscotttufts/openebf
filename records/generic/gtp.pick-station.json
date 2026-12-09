@@ -1,0 +1,23 @@
+{
+  "openebf": "0.1",
+  "id": "generic.gtp.pick-station",
+  "version": "0.1.0",
+  "name": "Goods-to-person pick station",
+  "class": "goods-to-person-station",
+  "behaviour": {
+    "pickTime": {
+      "distribution": "triangular",
+      "min": 5,
+      "mode": 8,
+      "max": 14
+    },
+    "orderPositions": 4,
+    "sourcePositions": 1,
+    "operation": "manual"
+  },
+  "basis": {
+    "source": "Generic planning figure for early sizing. Not a vendor specification and not a measurement: replace it with data-sheet or measured values before a decision rests on it.",
+    "confidence": "estimate",
+    "date": "2026-12-09"
+  }
+}

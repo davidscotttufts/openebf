@@ -1,0 +1,24 @@
+{
+  "openebf": "0.1",
+  "id": "generic.vehicle.forklift-counterbalance",
+  "version": "0.1.0",
+  "name": "Counterbalance forklift with driver",
+  "class": "vehicle",
+  "behaviour": {
+    "vehicleType": "forklift",
+    "speed": 2.5,
+    "handlingTime": 20,
+    "trafficControl": "reservation"
+  },
+  "basis": {
+    "source": "Generic planning figure for early sizing. Not a vendor specification and not a measurement: replace it with data-sheet or measured values before a decision rests on it.",
+    "confidence": "estimate",
+    "date": "2026-12-09"
+  },
+  "validity": {
+    "speed": [
+      0.5,
+      4.0
+    ]
+  }
+}

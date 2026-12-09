@@ -1,0 +1,42 @@
+{
+  "name": "openebf",
+  "version": "0.1.0",
+  "description": "OpenEBF, the Open Equipment Behaviour Format: specification, JSON Schema, reference validator and generic records for the discrete-event behaviour of material-handling equipment.",
+  "keywords": ["simulation", "discrete-event", "material-handling", "intralogistics", "equipment", "open-standard", "json-schema"],
+  "author": "David Tufts",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "bin": { "openebf": "bin/openebf.mjs" },
+  "main": "./src/index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./src/index.js" },
+    "./classes.json": "./spec/classes.json",
+    "./schema/record.json": "./schema/openebf-record-0.1.schema.json",
+    "./schema/binding.json": "./schema/openebf-binding-0.1.schema.json",
+    "./bindings/*.json": "./bindings/*.json",
+    "./records/*.json": "./records/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "index.d.ts",
+    "spec/",
+    "schema/",
+    "bindings/",
+    "records/",
+    "SPEC.md",
+    "CHANGELOG.md",
+    "GOVERNANCE.md",
+    "CONTRIBUTING.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "build:schema": "node scripts/build-schema.mjs",
+    "build:spec": "node scripts/build-spec.mjs",
+    "build": "node scripts/build-schema.mjs && node scripts/build-spec.mjs",
+    "check": "node scripts/build-schema.mjs --check && node scripts/build-spec.mjs --check && node --test && node bin/openebf.mjs validate records bindings"
+  }
+}

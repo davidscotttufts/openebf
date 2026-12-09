@@ -1,0 +1,40 @@
+{
+  "openebf": "0.1",
+  "id": "generic.conveyor.roller-accumulating",
+  "version": "0.1.0",
+  "name": "Accumulating roller conveyor",
+  "class": "conveyor",
+  "behaviour": {
+    "speed": 0.5,
+    "accumulation": "accumulating",
+    "minGap": 0.05,
+    "routing": {
+      "whenBlocked": "wait",
+      "mergeRule": "first-come"
+    }
+  },
+  "failures": [
+    {
+      "mtbf": {
+        "distribution": "exponential",
+        "mean": 720000
+      },
+      "mttr": {
+        "distribution": "uniform",
+        "min": 300,
+        "max": 1200
+      }
+    }
+  ],
+  "basis": {
+    "source": "Generic planning figure for early sizing. Not a vendor specification and not a measurement: replace it with data-sheet or measured values before a decision rests on it.",
+    "confidence": "estimate",
+    "date": "2026-12-09"
+  },
+  "validity": {
+    "speed": [
+      0.1,
+      1.5
+    ]
+  }
+}

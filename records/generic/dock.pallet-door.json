@@ -1,0 +1,17 @@
+{
+  "openebf": "0.1",
+  "id": "generic.dock.pallet-door",
+  "version": "0.1.0",
+  "name": "Pallet dock door",
+  "class": "dock-door",
+  "behaviour": {
+    "handlingTime": 45,
+    "manoeuvreTime": 120,
+    "maxDwell": 7200
+  },
+  "basis": {
+    "source": "Generic planning figure for early sizing. Not a vendor specification and not a measurement: replace it with data-sheet or measured values before a decision rests on it.",
+    "confidence": "estimate",
+    "date": "2026-12-09"
+  }
+}

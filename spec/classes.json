@@ -1,0 +1,154 @@
+{
+  "openebf": "0.1",
+  "description": "The OpenEBF vocabulary: equipment classes and the behaviour parameters each class may carry. Machine-readable source of the specification's class tables, the JSON Schema and the reference validator. Units are SI and fixed per parameter; a record never states a unit.",
+  "parameterTypes": {
+    "quantity": "A non-negative number, or a distribution object (see spec §5). The unit is the parameter's.",
+    "number": "A finite number in the parameter's unit, within min/max when given.",
+    "integer": "A whole number, within min/max when given.",
+    "boolean": "true or false.",
+    "enum": "One of the listed values.",
+    "object": "A group of parameters."
+  },
+  "classes": {
+    "conveyor": {
+      "title": "Conveyor",
+      "description": "A powered conveyor section that moves unit loads along a fixed path: roller, belt or chain.",
+      "parameters": {
+        "speed": { "type": "number", "unit": "m/s", "min": 0, "exclusiveMin": true, "description": "Conveying speed." },
+        "accumulation": { "type": "enum", "values": ["accumulating", "non-accumulating"], "description": "Whether loads queue behind a stopped load (accumulating) or the whole section stops (non-accumulating)." },
+        "minGap": { "type": "number", "unit": "m", "min": 0, "description": "Smallest clear gap kept between queued loads." },
+        "width": { "type": "number", "unit": "m", "min": 0, "exclusiveMin": true, "description": "Usable conveying width." },
+        "routing": {
+          "type": "object",
+          "description": "What the section does at its downstream end.",
+          "parameters": {
+            "whenBlocked": { "type": "enum", "values": ["wait", "recirculate"], "description": "A load whose exit is full waits, or takes the next exit and comes round again." },
+            "mergeRule": { "type": "enum", "values": ["first-come", "alternate", "priority"], "description": "Which infeed goes first where sections merge into this one." }
+          }
+        }
+      }
+    },
+    "station": {
+      "title": "Process station",
+      "description": "A place where each load is worked on for a cycle time and then released: packing, labelling, inspection, a machine.",
+      "parameters": {
+        "cycleTime": { "type": "quantity", "unit": "s", "description": "Time to process one load." },
+        "places": { "type": "integer", "min": 1, "description": "Loads worked on at the same time." },
+        "operation": { "type": "enum", "values": ["manual", "automatic"], "description": "Worked by a person or by a machine." }
+      }
+    },
+    "goods-to-person-station": {
+      "title": "Goods-to-person pick station",
+      "description": "A station where source loads are presented and units are picked from them into order loads.",
+      "parameters": {
+        "pickTime": { "type": "quantity", "unit": "s", "description": "Time to pick one unit." },
+        "orderPositions": { "type": "integer", "min": 1, "description": "Order loads open at the same time." },
+        "sourcePositions": { "type": "integer", "min": 1, "description": "Source loads presented at the same time." },
+        "operation": { "type": "enum", "values": ["manual", "robotic"], "description": "Picked by a person or by a robot." }
+      }
+    },
+    "shuttle-aisle": {
+      "title": "Shuttle storage aisle",
+      "description": "An automated storage aisle with one shuttle per level and lifts at the front.",
+      "parameters": {
+        "shuttle": {
+          "type": "object",
+          "description": "The level shuttle.",
+          "parameters": {
+            "speed": { "type": "number", "unit": "m/s", "min": 0, "exclusiveMin": true, "description": "Top travel speed." },
+            "acceleration": { "type": "number", "unit": "m/s2", "min": 0, "exclusiveMin": true, "description": "Acceleration and deceleration." },
+            "handlingTime": { "type": "number", "unit": "s", "min": 0, "description": "Time to take or place one load." }
+          }
+        },
+        "lift": {
+          "type": "object",
+          "description": "The lift at the aisle front.",
+          "parameters": {
+            "speed": { "type": "number", "unit": "m/s", "min": 0, "exclusiveMin": true, "description": "Top travel speed." },
+            "acceleration": { "type": "number", "unit": "m/s2", "min": 0, "exclusiveMin": true, "description": "Acceleration and deceleration." },
+            "handlingTime": { "type": "number", "unit": "s", "min": 0, "description": "Time to take or place one load." },
+            "loadsPerTrip": { "type": "integer", "min": 1, "description": "Loads carried per trip." }
+          }
+        },
+        "lifts": { "type": "integer", "min": 1, "max": 2, "description": "Lifts at the aisle front." },
+        "storageDepth": { "type": "integer", "min": 1, "max": 2, "description": "Loads deep on each side: 1 single-deep, 2 double-deep." },
+        "bufferPlacesPerLevel": { "type": "integer", "min": 0, "description": "Hand-over places between lift and shuttle on each level, each direction." }
+      }
+    },
+    "vehicle": {
+      "title": "Free-ranging vehicle",
+      "description": "A vehicle that carries loads between pick-up and drop points: an autonomous mobile robot, an automated guided vehicle or a forklift.",
+      "parameters": {
+        "vehicleType": { "type": "enum", "values": ["amr", "agv", "forklift"], "description": "The kind of vehicle." },
+        "speed": { "type": "number", "unit": "m/s", "min": 0, "exclusiveMin": true, "description": "Travel speed." },
+        "handlingTime": { "type": "number", "unit": "s", "min": 0, "description": "Time to pick up or set down one load." },
+        "trafficControl": { "type": "enum", "values": ["reservation", "central-planner"], "description": "How vehicles avoid each other: reserving path segments, or a central planner." }
+      }
+    },
+    "loop-sorter": {
+      "title": "Loop sorter",
+      "description": "A closed-loop sorter whose carriers discharge loads into chutes: tilt-tray or cross-belt.",
+      "parameters": {
+        "sorterType": { "type": "enum", "values": ["tilt-tray", "cross-belt"], "description": "How a carrier discharges." },
+        "speed": { "type": "number", "unit": "m/s", "min": 0, "exclusiveMin": true, "description": "Loop speed." },
+        "carrierPitch": { "type": "number", "unit": "m", "min": 0, "exclusiveMin": true, "description": "Distance between carriers." },
+        "routing": {
+          "type": "object",
+          "description": "What happens to a load whose chute is full.",
+          "parameters": {
+            "maxRecirculations": { "type": "integer", "min": 0, "description": "Laps a load may make before it is rejected." }
+          }
+        }
+      }
+    },
+    "palletizer": {
+      "title": "Palletizer",
+      "description": "A machine or robot that stacks cases onto a pallet.",
+      "parameters": {
+        "cycleTime": { "type": "number", "unit": "s", "min": 0, "exclusiveMin": true, "description": "Time to place one case." },
+        "casesPerLayer": { "type": "integer", "min": 1, "description": "Cases in one layer." },
+        "layers": { "type": "integer", "min": 1, "description": "Layers on a full pallet." }
+      }
+    },
+    "depalletizer": {
+      "title": "Depalletizer",
+      "description": "A machine or robot that takes cases off a pallet.",
+      "parameters": {
+        "cycleTime": { "type": "number", "unit": "s", "min": 0, "exclusiveMin": true, "description": "Time to take one case." }
+      }
+    },
+    "dock-door": {
+      "title": "Dock door",
+      "description": "A truck dock door where trailers are loaded or unloaded.",
+      "parameters": {
+        "handlingTime": { "type": "number", "unit": "s", "min": 0, "description": "Time to load or unload one load." },
+        "manoeuvreTime": { "type": "number", "unit": "s", "min": 0, "description": "Time for a truck to back on or pull away." },
+        "maxDwell": { "type": "number", "unit": "s", "min": 0, "exclusiveMin": true, "description": "Longest a truck stays at the door." }
+      }
+    },
+    "crew": {
+      "title": "Crew",
+      "description": "People who walk between places to do work.",
+      "parameters": {
+        "walkSpeed": { "type": "number", "unit": "m/s", "min": 0, "exclusiveMin": true, "description": "Walking speed." },
+        "breaks": {
+          "type": "object",
+          "description": "Rest breaks.",
+          "parameters": {
+            "after": { "type": "number", "unit": "s", "min": 0, "exclusiveMin": true, "description": "Work time before a break." },
+            "length": { "type": "number", "unit": "s", "min": 0, "exclusiveMin": true, "description": "Length of a break." }
+          }
+        },
+        "fatiguePerHour": { "type": "number", "unit": "1/h", "min": 0, "description": "Share by which work slows for each hour since the last break (0.02 is 2% an hour)." }
+      }
+    }
+  },
+  "failureComponents": {
+    "description": "The `component` of a failure entry names the part that fails. Absent: the whole unit. Indexed components take an index: `lift/0`, `shuttle/2`, `vehicle/0`, `chute/1`.",
+    "byClass": {
+      "shuttle-aisle": ["lift", "shuttle"],
+      "vehicle": ["vehicle"],
+      "loop-sorter": ["chute"]
+    }
+  }
+}
