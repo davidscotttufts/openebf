@@ -581,6 +581,7 @@ OpenEBF is meant to sit beside existing standards, not to replace any of them. E
 | glTF | Geometry and appearance for delivery | The same |
 | VDA 5050 | Messages between vehicles and a fleet controller at run time | Planning figures for the vehicle before it exists in a plant |
 | Asset Administration Shell | Identity, documentation and technical data of an asset | A simulation-ready behaviour record among that data |
+| ISO 16400 (equipment behaviour catalogues) | A general pattern for describing equipment behaviour in a virtual production system: properties, states, transitions and the models that give each state's values | A concrete, free vocabulary for material-handling equipment, with distributions, failures, routing rules and the basis of each figure |
 
 The rest of this section is a set of proposals. None of them is part of any of these standards, and none has been reviewed by the bodies that maintain them. Each gives one way a record could be referenced, using only what the other standard already allows.
 
@@ -593,6 +594,8 @@ In each case the reference carries two things: where to get the record (a URL, o
 **VDA 5050.** The record is planning data and does not belong in run-time messages, so nothing would be added to the protocol. A vehicle maker could publish a record beside the vehicle's factsheet, with `manufacturer` and `model` in the record matching the manufacturer and series name in the factsheet. The two overlap a little and mean different things: a factsheet gives limits, such as a maximum speed, while a record gives the figures a planner should expect in service.
 
 **Asset Administration Shell.** A submodel of the asset could hold the record as a file element, with the digest as a property beside it. No submodel template for this exists; one would need to be defined and given semantic identifiers.
+
+**ISO 16400.** ISO 16400 is the closest standard in purpose: it also describes equipment behaviour for simulation. It defines a catalogue template with properties and a behaviour made of states, with each state's values given by formulas, models or data, and catalogue items that fill a template for one maker's equipment. An OpenEBF record could be carried as, or converted to, such an item: a class corresponds to a template, a record to an item, and timing parameters such as `cycleTime` to the operation time of a working state. Distributions, failures, routing rules and `basis` have no counterpart in the parts of ISO 16400 that are free to read, and would travel as extensions, which ISO 16400 allows. ISO 16400 distinguishes nominal items (as designed) from physical items (with data from operation); a record whose `basis.confidence` is `measured` is the nearest to a physical item. This mapping has not been checked against the full text of the standard. See [docs/iso-16400.md](docs/iso-16400.md).
 
 ## 18. Security considerations
 

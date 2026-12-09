@@ -18,7 +18,11 @@ Open formats exist for the neighbouring ground:
 - VDA 5050 describes how vehicles and a fleet controller talk.
 - The Asset Administration Shell describes an asset's identity and documents.
 
-None of them describes discrete-event behaviour. OpenEBF is an attempt at that missing piece, and only that piece.
+None of them describes discrete-event behaviour.
+
+One standard does address equipment behaviour for simulation: **ISO 16400**, *Equipment behaviour catalogues for virtual production systems* (Parts 1 to 5, 2020 to 2026). It defines a general pattern for a behaviour catalogue: properties, states and transitions, and formulas or models for the values in each state. It is written for production equipment such as machine tools and assembly lines, it is paid to read, it has no published schema, and as far as we could find it has no open implementation. From its freely available parts, it does not give a vocabulary for material-handling equipment, nor probability distributions, failure rates, routing rules or where each figure comes from.
+
+OpenEBF is meant to complement ISO 16400, not to compete with it: a free, concrete JSON format for one family of equipment, material handling, with the figures a flow simulation needs. Where the two overlap, an OpenEBF record should be mappable onto an ISO 16400 catalogue item. [docs/iso-16400.md](docs/iso-16400.md) sets out how, and what is not yet known.
 
 ## A record in 60 seconds
 
@@ -127,7 +131,8 @@ Write one record per kind of equipment, with an `id` that starts with a name you
 - **It is a draft.** Version 0.2 may break records written for 0.1.
 - **The vocabulary is small.** Ten classes, with only the parameters a flow simulation commonly needs. Cranes, sequencers, automatic truck loading and much else are absent.
 - **Records are not signed.** The digest shows a record has not changed. It does not show who wrote it.
-- **It has no permanent home.** The repository location is to be decided, so there is no canonical URL for the schema yet.
+- **It has no permanent home.** It lives in this repository for now, but no schema has a canonical URL (`$id`) yet.
+- **The mapping to ISO 16400 is unchecked.** It is based on the parts of the standard that are free to read. Nobody involved in ISO 16400 has reviewed it.
 
 ## Development
 
