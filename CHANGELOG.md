@@ -8,6 +8,8 @@ Format versions before 1.0 are drafts. A new minor version may break records wri
 
 First draft.
 
+- README, SPEC section 17 and `docs/iso-16400.md`: OpenEBF's relationship to ISO 16400 (equipment behaviour catalogues), the closest existing standard, and a first mapping onto it from the parts that are free to read. The README no longer says that no standard describes equipment behaviour.
+
 - Specification (`SPEC.md`), version 0.1.
 - Vocabulary (`spec/classes.json`): ten equipment classes (`conveyor`, `station`, `goods-to-person-station`, `shuttle-aisle`, `vehicle`, `loop-sorter`, `palletizer`, `depalletizer`, `dock-door`, `crew`) and failure components for three of them.
 - Quantities with seven distributions: constant, exponential, uniform, normal, lognormal, triangular, empirical.
